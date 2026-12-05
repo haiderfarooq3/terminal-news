@@ -8,6 +8,10 @@ Free and local: Canvas 2D plus one WebGL shader in headless Chromium, the Kokoro
 
 ![Frames from the example piece](docs/demo-frames.jpg)
 
+Demo Short: [People told their secrets to a 1966 chatbot](https://youtube.com/shorts/n9Ao8WibEXo) (ELIZA, 1966; public from December 14, 2026).
+
+Write-up: https://haiderfarooq.dev/blog/terminal-news-retro-crt-terminal-videos-in-code
+
 A 540x960 preview of the example is in [docs/demo.mp4](docs/demo.mp4).
 
 ## What you can put on the screen
