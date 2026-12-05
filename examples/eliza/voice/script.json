@@ -1,0 +1,75 @@
+{
+ "lead": 0.5,
+ "tail": 1.3,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In 1966, people told their secrets to a computer program that understood nothing.",
+   "say": "In nineteen sixty-six, people told their secrets to a computer program that understood nothing.",
+   "after": 0.3,
+   "file": "hook.wav"
+  },
+  {
+   "id": "name",
+   "text": "It was called ELIZA, and Joseph Weizenbaum wrote it at MIT.",
+   "say": "It was called Eliza, and Joseph Weizenbaum wrote it at MIT.",
+   "after": 0.3,
+   "file": "name.wav"
+  },
+  {
+   "id": "typed",
+   "text": "You typed a sentence on a typewriter, and it typed one back.",
+   "after": 0.3,
+   "file": "typed.wav",
+   "speed": 1
+  },
+  {
+   "id": "trick",
+   "text": "It looked for a key word and flipped your sentence around.",
+   "after": 0.25,
+   "file": "trick.wav",
+   "speed": 1
+  },
+  {
+   "id": "example",
+   "text": "Type 'my boyfriend made me come here', and it said 'your boyfriend made you come here'.",
+   "say": "Type, my boyfriend made me come here, and it said, your boyfriend made you come here.",
+   "after": 0.3,
+   "file": "example.wav",
+   "speed": 1
+  },
+  {
+   "id": "stock",
+   "text": "No key word? It just said 'please go on'.",
+   "say": "No key word? It just said, please go on.",
+   "after": 0.3,
+   "file": "stock.wav",
+   "speed": 1
+  },
+  {
+   "id": "doctor",
+   "text": "Its famous script played a therapist who turns everything back into a question.",
+   "after": 0.3,
+   "file": "doctor.wav"
+  },
+  {
+   "id": "secretary",
+   "text": "Weizenbaum wrote that his own secretary asked him to leave the room so she could talk to it alone.",
+   "after": 0.3,
+   "file": "secretary.wav"
+  },
+  {
+   "id": "shock",
+   "text": "It shocked him, and he spent years warning people not to mistake this for understanding.",
+   "after": 0.3,
+   "file": "shock.wav"
+  },
+  {
+   "id": "today",
+   "text": "Today it has a name: the ELIZA effect.",
+   "say": "Today it has a name. The Eliza effect.",
+   "after": 0.2,
+   "file": "today.wav"
+  }
+ ]
+}

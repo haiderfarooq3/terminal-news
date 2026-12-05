@@ -1,0 +1,1 @@
+{ "name": "terminal-news", "private": true, "description": "terminal-news: retro CRT terminal explainer and news videos drawn in code", "type": "module", "dependencies": { "playwright": "1.58.0" } }

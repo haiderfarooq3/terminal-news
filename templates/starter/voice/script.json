@@ -1,0 +1,1 @@
+{ "lead": 0.45, "tail": 1.2, "lines": [ { "id": "hook", "text": "This screen types the news while I say it.", "after": 0.3 }, { "id": "parts", "text": "Commands type out, numbers count up, and charts draw themselves.", "after": 0.3 }, { "id": "local", "text": "All of it is drawn in code, on your own computer.", "after": 0.2 } ] }
