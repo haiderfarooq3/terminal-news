@@ -40,8 +40,8 @@
   },
   {
    "id": "stock",
-   "text": "No key word? It just said 'please go on'.",
-   "say": "No key word? It just said, please go on.",
+   "text": "With no key word, it said 'please go on'.",
+   "say": "With no key word, it said, please go on.",
    "after": 0.3,
    "file": "stock.wav",
    "speed": 1
@@ -66,8 +66,8 @@
   },
   {
    "id": "today",
-   "text": "Today it has a name: the ELIZA effect.",
-   "say": "Today it has a name. The Eliza effect.",
+   "text": "Today we call it the ELIZA effect.",
+   "say": "Today we call it the Eliza effect.",
    "after": 0.2,
    "file": "today.wav"
   }

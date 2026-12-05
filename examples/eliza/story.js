@@ -127,6 +127,6 @@ scenes.shock = (S) => {
 // ---- today: the name ----
 scenes.today = (S) => {
   S.cut('roll');
-  S.banner('ELIZA', { at: 'name', row: 0, reveal: 'wipe', dur: 0.35, thud: false });
+  S.banner('ELIZA', { at: 'call', row: 0, reveal: 'wipe', dur: 0.35, thud: false });
   S.banner('EFFECT', { at: 'effect', row: 4, reveal: 'wipe', dur: 0.4 });
 };
