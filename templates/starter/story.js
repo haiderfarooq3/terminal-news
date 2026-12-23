@@ -17,7 +17,7 @@ scenes.parts = (S) => {
 };
 scenes.numbers = (S) => {
   S.counter(1966, { at: 0.1, row: 0, big: true, dur: 0.9, fmt: (v) => String(Math.round(v)) });
-  S.bars([{ label: 'TYPED', value: 92 }, { label: 'DRAWN', value: 64 }, { label: 'PRINTED', value: 38 }], { at: 'charts', row: 5, suffix: '%' });
+  S.bars([{ label: 'TYPED', value: 92 }, { label: 'DRAWN', value: 64 }, { label: 'PRINTED', value: 38 }], { at: 'charts', row: 5, width: 18, suffix: '%' });
 };
 
 scenes.local = (S) => {
