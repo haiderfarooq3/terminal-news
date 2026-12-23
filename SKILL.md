@@ -1,6 +1,6 @@
 ---
 name: "terminal-news"
-description: "Make a narrated retro CRT terminal video: a glowing green, amber or white phosphor screen where commands type themselves out as the narrator speaks, output prints line by line, dot-matrix banners and numbers count up, bar charts, sparklines, braille plots, tables and ASCII or block pictures draw in, and the narration types itself out as captions with a block cursor; curved glass, scanlines, bloom, glitch cuts and keyboard sounds. Free and local: Canvas 2D plus one WebGL pass in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use for AI news Shorts, computing history, dev-tool explainers, 'how it works' stories told as a terminal session, or when the user asks for a retro terminal, hacker screen or CRT look."
+description: "Make a narrated retro CRT terminal video: a glowing green, amber or white phosphor screen where commands type themselves out as the narrator speaks, output prints line by line, dot-matrix banners and numbers count up, bar charts, sparklines, braille plots, tables and ASCII or block pictures draw in, and the narration types itself out as captions with a block cursor; curved glass, scanlines, bloom, glitch cuts and keyboard sounds. Free and local: Canvas 2D plus one WebGL pass in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use for AI news Shorts, computing history, dev-tool explainers, 'how it works' stories told as a terminal session, or when the user asks for a retro terminal, hacker screen or CRT look."
 argument-hint: "[topic or story] [9:16 | 16:9]"
 ---
 
@@ -11,18 +11,21 @@ You make 30-90 s videos (or 3-4 minute ones) that play out on an old CRT termina
 Everything runs through `bin/terminal-news.mjs` in this skill folder. Call it `TN="node <this skill dir>/bin/terminal-news.mjs"`. Pieces live in the user's project, e.g. `<project>/pieces/<name>/`.
 
 ## 0. Setup check
-`$TN doctor` checks Node, ffmpeg, Playwright + Chromium, WebGL2, whisper-cli + model and Kokoro (Python + model files), and prints the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
+`$TN doctor` checks Node, ffmpeg, Playwright + Chromium, WebGL2, whisper-cli + model and the narrator, and prints the fix for anything missing. No Phonon yet? `$TN voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
 
 ## 1. Script (facts first)
 - 10-14 lines for a 45-60 s Short (about 3 words a second), 30-45 lines for 3-4 minutes. One idea per line. Open on a hook with a date, a number or a surprising claim.
 - Check every claim against two reliable sources (for news: the primary source, with its date) and keep the list for the description. When sources disagree, use the safer number or cut it.
-- Write digits in `text` (they show in the captions) and the spoken form in `say` when Kokoro would misread them: `{ "id": "year", "text": "In 1966,", "say": "In nineteen sixty-six," }`.
+- Write digits in `text` (they show in the captions) and the spoken form in `say` when the narrator would misread them: `{ "id": "year", "text": "In 1966,", "say": "In nineteen sixty-six," }`.
 - Put the script in `voice/script.json`: `{ "lead": 0.5, "tail": 1.2, "lines": [{ "id": "hook", "text": "...", "after": 0.3 }] }`. A line id can't be `voice`. Keep `lead` >= 0.45 s: the tube powers on in the first 0.4 s.
 
 ## 2. Voice + timing
-`$TN new <project>/pieces/<name>` copies the starter (`--from eliza` copies the full worked example). Edit the script, then `$TN voice <piece> [--voice am_michael] [--speed 1.15]`.
-- Kokoro writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
+`$TN new <project>/pieces/<name>` copies the starter (`--from eliza` copies the full worked example). Edit the script, then `$TN voice <piece> [--voice Preston] [--speed 1.1]`.
+- The narrator writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
 - Read the `align: N/M words heard` line (aim for 90%+). Reword anything misheard and redo just those lines with `--only id1,id2`; a line faster than ~3.5 words a second sounds rushed: give it `"speed": 1.0` in script.json and redo it.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Preston` at speed 1.1: crisp and low, like a newsreader. Others: `Miles` (drops low and comes back up: stories, twists, how things work), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 3. Scenes
 Write `story.js` in the piece folder: `const { scenes, split, G } = window.TERM;` then one `scenes.<line id> = (S) => { ... }` per line. Cut inside a line with `split(lineId, word, n, newKey)` and add `scenes[newKey]`. Aim for a new shot every 1.5-3 s. Read `examples/eliza/story.js` first.
