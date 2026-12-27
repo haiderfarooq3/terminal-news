@@ -94,4 +94,4 @@ Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voic
 
 MIT, see LICENSE. Bundled font: VT323 (SIL Open Font License 1.1).
 
-Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=terminal-news#start).
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=terminal-news#start). Or ask for [a style of your own](https://haiderfarooq.dev/content?style=own#start), as finished videos or as a skill like this one.
